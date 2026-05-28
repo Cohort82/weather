@@ -1,17 +1,6 @@
-import {API_KEY, BASE_URL} from "../utils/constants.js";
-
-export const SET_WEATHER = 'SET_WEATHER';
-export const SET_MESSAGE = 'SET_MESSAGE';
-
-export const setWeather = (weather) => ({
-    type: SET_WEATHER,
-    payload: weather,
-});
-
-export const setMessage = (message) => ({
-    type: SET_MESSAGE,
-    payload: message,
-});
+import {API_KEY, BASE_URL} from "../../utils/constants.js";
+import {setWeather} from "../weather/weatherSlice.js";
+import {setMessage} from "../message/messageSlice.js";
 
 export const fetchWeather = city => dispatch => {
     fetch(`${BASE_URL}/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`)
@@ -22,7 +11,7 @@ export const fetchWeather = city => dispatch => {
                 country: data.sys.country,
                 temp: data.main.temp,
                 pressure: data.main.pressure,
-                sunset: new Date(data.sys.sunset * 1000)
+                sunset: data.sys.sunset * 1000
             }));
             dispatch(setMessage(''));
         })
